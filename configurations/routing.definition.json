@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {},
+  "triggers": {
+    "Sample_event": {
+      "type": "Request",
+      "kind": "Http",
+      "inputs": {
+        "schema": {
+          "type": "object",
+          "required": ["Id","Source","Subject"],
+          "properties": {
+            "Id": {"type":"string"},
+            "Source": {"type":"string"},
+            "Subject": {"type":"string"}
+          }
+        }
+      }
+    }
+  },
+  "actions": {
+    "Match_alert": {
+      "type": "If",
+      "expression": "@and(not(empty(trim(triggerBody()?['Id']))),equals(triggerBody()?['Source'],'jobs'),or(equals(triggerBody()?['Subject'],'Import failed'),equals(triggerBody()?['Subject'],'Export stalled')))",
+      "actions": {
+        "Matched": {"type":"Response","kind":"Http","inputs":{"statusCode":200,"body":{"decision":"Candidate","queue":"Application support"}},"runAfter":{}}
+      },
+      "else": {
+        "actions": {
+          "No_match": {"type":"Response","kind":"Http","inputs":{"statusCode":200,"body":{"decision":"No route"}},"runAfter":{}}
+        }
+      },
+      "runAfter": {}
+    }
+  },
+  "outputs": {}
+}

@@ -1,0 +1,8 @@
+[
+  {"Case":"Missing key","Id":"","Source":"jobs","Subject":"Import failed"},
+  {"Case":"First event","Id":"A01","Source":"jobs","Subject":"Import failed"},
+  {"Case":"Connector retry","Id":"A01","Source":"jobs","Subject":"Import failed"},
+  {"Case":"Other sender","Id":"A02","Source":"news","Subject":"Import failed"},
+  {"Case":"Normal activity","Id":"A03","Source":"jobs","Subject":"Import completed"},
+  {"Case":"Second rule","Id":"A04","Source":"jobs","Subject":"Export stalled"}
+]

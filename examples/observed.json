@@ -1,0 +1,32 @@
+[
+  {
+    "Scenario": "Missing key",
+    "Decision": "Hold",
+    "Queue": "-"
+  },
+  {
+    "Scenario": "First event",
+    "Decision": "Route",
+    "Queue": "Application support"
+  },
+  {
+    "Scenario": "Connector retry",
+    "Decision": "Duplicate",
+    "Queue": "-"
+  },
+  {
+    "Scenario": "Other sender",
+    "Decision": "Ignore source",
+    "Queue": "-"
+  },
+  {
+    "Scenario": "Normal activity",
+    "Decision": "Ignore subject",
+    "Queue": "-"
+  },
+  {
+    "Scenario": "Second rule",
+    "Decision": "Route",
+    "Queue": "Application support"
+  }
+]
